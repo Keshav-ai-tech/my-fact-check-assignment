@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────────
+# Fact-Check Agent — Python Dependencies
+# Install with: pip install -r requirements.txt
+# Python version: 3.10+
+# ─────────────────────────────────────────────────────────────────
+
+# ── Web Framework / UI ──────────────────────────────────────────
+streamlit>=1.38.0               # Main UI framework — drag-and-drop upload, progress bars, layout
+
+# ── PDF Parsing ─────────────────────────────────────────────────
+pdfplumber==0.11.1              # PDF extractor (pure Python, highly reliable)
+
+
+# ── LLM — Claim Extraction + Verification ───────────────────────
+google-generativeai==0.8.3      # Gemini API client (gemini-1.5-flash for extraction + verdicts)
+
+# ── Web Search — Live Fact Verification ─────────────────────────
+tavily-python==0.3.3            # Tavily Search API client (built for LLM-based search)
+
+
+
+# ── HTTP Requests (for fallback search or direct API calls) ─────
+requests==2.32.3                # Standard HTTP library
+httpx==0.27.0                   # Async-capable HTTP client (used by Anthropic SDK internally)
+
+# ── Data Handling ────────────────────────────────────────────────
+pydantic>=2.7.1                 # Data validation for structured claim/verdict objects
+python-dotenv==1.0.1            # Loads API keys from .env file in local development
+
+# ── Utilities ────────────────────────────────────────────────────
+tenacity==8.3.0                 # Retry logic for API calls (handles rate limits gracefully)
+python-json-logger==2.0.7       # Structured logging for debugging
+
+# ─────────────────────────────────────────────────────────────────
+# NOTES:
+# 1. API keys can be set as environment variables or in the UI:
+#       GEMINI_API_KEY      (Required — free key from Google AI Studio)
+#       TAVILY_API_KEY      (Optional — free web search key; falls back to DDG search)
+#
+# 2. For Streamlit Cloud deployment, add these keys in the
+#    Streamlit Secrets panel.
+#
+# 3. PyMuPDF (fitz) may require system-level dependencies on some
+#    Linux environments. On Ubuntu/Debian run:
+#       apt-get install -y libmupdf-dev
+#    On Streamlit Cloud this is handled automatically.
+#
+# 4. If Tavily is unavailable, you can swap in Serper:
+#       google-search-results==2.4.2   # Serper/SerpAPI client
+#    And update verifier.py accordingly.
+# ─────────────────────────────────────────────────────────────────
